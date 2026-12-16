@@ -1,0 +1,10 @@
+{
+  "description": "Automates social content research, poster creation, approvals, and publishing for teams managing topics and competitor accounts across multiple platforms.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,86 @@
+.workspace-report .period-tabs input {
+  min-width: 0;
+  width: 132px;
+  color: var(--text);
+  color-scheme: dark;
+  font-size: 12px;
+  padding: 0 6px;
+}
+:root[data-theme="light"] .workspace-report input {
+  color-scheme: light;
+}
+.workspace-report .day-arrows button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media screen {
+  .workspace-report .channels-source-table {
+    max-height: min(314px, 55vh);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .workspace-report .channels-source-table > div:first-child {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 1px var(--line);
+  }
+}
+.workspace-report .channel-hours {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(24px, 1fr));
+  align-items: end;
+  overflow-x: auto;
+  padding: 16px 0;
+  background: repeating-linear-gradient(to top, transparent 0, transparent 49px, var(--line) 50px);
+}
+.channel-hours > div {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.channel-hours i {
+  width: 12px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+}
+.channel-hours strong {
+  color: var(--text);
+}
+.app-shell[data-workspace="channels"] .accounts-list-card .account-rows {
+  max-height: min(324px, 55vh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scroll-padding-block: 4px;
+}
+.app-shell[data-workspace="channels"] .account-rows > .account-row {
+  flex-shrink: 0;
+}
+.app-shell[data-workspace="channels"] .account-row > div {
+  min-width: 0;
+}
+.app-shell[data-workspace="channels"] .channels-profile-table b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media print {
+  .app-shell:has(.workspace-report) :is(aside, header, .export-wrap, .day-arrows, .period-tabs) {
+    display: none;
+  }
+  .app-shell:has(.workspace-report) .main-shell {
+    margin: 0;
+    width: 100%;
+  }
+  .workspace-report .card {
+    break-inside: avoid;
+  }
+  .workspace-report .channel-hours {
+    grid-template-columns: repeat(24, 1fr);
+  }
+  .workspace-report * {
+    print-color-adjust: exact;
+  }
+}
